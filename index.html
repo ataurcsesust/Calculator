@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Casio fx-991 Scientific Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-wrapper">
+    <!-- Calculator Body -->
+    <div class="calculator" id="calculator">
+
+      <!-- Brand Header -->
+      <div class="brand-header">
+        <div class="brand-left">
+          <span class="brand-name">CASIO</span>
+          <span class="model-name">fx-991EX</span>
+        </div>
+        <div class="brand-right">
+          <span class="natural-label">NATURAL-V.P.A.M.</span>
+          <span class="classwiz-label">ClassWiz</span>
+        </div>
+      </div>
+
+      <!-- Display Panel -->
+      <div class="display-panel">
+        <div class="display-inner">
+          <!-- Status Bar -->
+          <div class="status-bar">
+            <div class="status-left">
+              <span class="status-item" id="mode-display">COMP</span>
+              <span class="status-item" id="angle-display">D</span>
+              <span class="status-item memory-indicator" id="mem-indicator" style="display:none">M</span>
+            </div>
+            <div class="status-right">
+              <span class="status-item" id="shift-indicator" style="display:none">S</span>
+              <span class="status-item" id="alpha-indicator" style="display:none">A</span>
+            </div>
+          </div>
+
+          <!-- Expression Display -->
+          <div class="expr-display" id="expr-display">0</div>
+
+          <!-- Result Display -->
+          <div class="result-display">
+            <span class="result-value" id="result-display"></span>
+          </div>
+        </div>
+
+        <!-- Solar panel decoration -->
+        <div class="solar-panel">
+          <div class="solar-cell"></div>
+          <div class="solar-cell"></div>
+          <div class="solar-cell"></div>
+          <div class="solar-cell"></div>
+          <div class="solar-cell"></div>
+          <div class="solar-cell"></div>
+        </div>
+      </div>
+
+      <!-- Mode Panel -->
+      <div class="mode-panel">
+        <button class="mode-btn active" data-mode="COMP" onclick="calculator.setMode('COMP')">COMP</button>
+        <button class="mode-btn" data-mode="STAT" onclick="calculator.setMode('STAT')">STAT</button>
+        <button class="mode-btn" data-mode="TABLE" onclick="calculator.setMode('TABLE')">TABLE</button>
+        <button class="mode-btn" data-mode="EQN" onclick="calculator.setMode('EQN')">EQN</button>
+        <button class="mode-btn" data-mode="MATRIX" onclick="calculator.setMode('MATRIX')">MATRIX</button>
+      </div>
+
+      <!-- =================== BUTTON GRID =================== -->
+      <div class="button-grid">
+
+        <!-- Row 1: SHIFT, ALPHA, MODE, special -->
+        <button class="btn btn-system btn-shift" onclick="calculator.toggleShift()" id="btn-shift">SHIFT</button>
+        <button class="btn btn-system btn-alpha" onclick="calculator.toggleAlpha()" id="btn-alpha">ALPHA</button>
+        <button class="btn btn-nav" title="Up">▲</button>
+        <button class="btn btn-nav" title="Down">▼</button>
+        <button class="btn btn-delete" onclick="calculator.deleteLast()">DEL</button>
+        <button class="btn btn-delete" onclick="calculator.allClear()">AC</button>
+
+        <!-- Row 2: x^-1, log, ln, ☐^y, x√y, ( -->
+        <button class="btn btn-sci" 
+                data-primary="x⁻¹" data-shift="!" 
+                data-action="inverse" data-shift-action="factorial"
+                onclick="calculator.handleBtn(this)">
+          <span class="btn-shift-label">n!</span>x⁻¹
+        </button>
+        <button class="btn btn-sci"
+                data-primary="log" data-shift="10^x"
+                data-action="log" data-shift-action="pow10"
+                onclick="calculator.handleBtn(this)">
+          <span class="btn-shift-label">10<sup>x</sup></span>log
+        </button>
+        <button class="btn btn-sci"
+                data-primary="ln" data-shift="eˣ"
+                data-action="ln" data-shift-action="exp"
+                onclick="calculator.handleBtn(this)">
+          <span class="btn-shift-label">eˣ</span>ln
+        </button>
+        <button class="btn btn-sci"
+                data-primary="□^□" data-shift="□^(1/□)"
+                data-action="power" data-shift-action="nthRoot"
+                onclick="calculator.handleBtn(this)">
+          <span class="btn-shift-label">□<sup>1/□</sup></span>x<sup>y</sup>
+        </button>
+        <button class="btn btn-sci"
+                data-primary="x²" data-shift="√"
+                data-action="square" data-shift-action="sqrt"
+                onclick="calculator.handleBtn(this)">
+          <span class="btn-shift-label">√</span>x²
+        </button>
+        <button class="btn btn-sci"
+                data-primary="x³" data-shift="∛"
+                data-action="cube" data-shift-action="cbrt"
+                onclick="calculator.handleBtn(this)">
+          <span class="btn-shift-label">∛</span>x³
+        </button>
+
+        <!-- Row 3: trig -->
+        <button class="btn btn-trig"
+                data-primary="sin" data-shift="sin⁻¹"
+                data-action="sin" data-shift-action="asin"
+                onclick="calculator.handleBtn(this)">
+          <span class="btn-shift-label">sin⁻¹</span>sin
+        </button>
+        <button class="btn btn-trig"
+                data-primary="cos" data-shift="cos⁻¹"
+                data-action="cos" data-shift-action="acos"
+                onclick="calculator.handleBtn(this)">
+          <span class="btn-shift-label">cos⁻¹</span>cos
+        </button>
+        <button class="btn btn-trig"
+                data-primary="tan" data-shift="tan⁻¹"
+                data-action="tan" data-shift-action="atan"
+                onclick="calculator.handleBtn(this)">
+          <span class="btn-shift-label">tan⁻¹</span>tan
+        </button>
+        <button class="btn btn-sci"
+                data-primary="(" data-action="openParen"
+                onclick="calculator.handleBtn(this)">(</button>
+        <button class="btn btn-sci"
+                data-primary=")" data-action="closeParen"
+                onclick="calculator.handleBtn(this)">)</button>
+        <button class="btn btn-sci"
+                data-primary="," data-action="comma"
+                onclick="calculator.handleBtn(this)">,</button>
+
+        <!-- Row 4: memory + angle -->
+        <button class="btn btn-mem"
+                data-primary="RCL" data-action="rcl"
+                onclick="calculator.handleBtn(this)">RCL</button>
+        <button class="btn btn-mem"
+                data-primary="STO" data-action="sto"
+                onclick="calculator.handleBtn(this)">STO</button>
+        <button class="btn btn-angle"
+                onclick="calculator.toggleAngle()" id="angle-btn">DEG</button>
+        <button class="btn btn-mem"
+                data-primary="M+" data-action="mplus"
+                onclick="calculator.handleBtn(this)">M+</button>
+        <button class="btn btn-mem"
+                data-primary="M-" data-action="mminus"
+                onclick="calculator.handleBtn(this)">M-</button>
+        <button class="btn btn-mem"
+                data-primary="MC" data-shift="MR" data-action="mc" data-shift-action="mr"
+                onclick="calculator.handleBtn(this)">
+          <span class="btn-shift-label">MR</span>MC
+        </button>
+
+        <!-- Row 5: constants, % -->
+        <button class="btn btn-const"
+                data-primary="π" data-action="pi"
+                onclick="calculator.handleBtn(this)">π</button>
+        <button class="btn btn-const"
+                data-primary="e" data-action="euler"
+                onclick="calculator.handleBtn(this)">e</button>
+        <button class="btn btn-const"
+                data-primary="Ans" data-action="ans"
+                onclick="calculator.handleBtn(this)">Ans</button>
+        <button class="btn btn-sci"
+                data-primary="%" data-action="percent"
+                onclick="calculator.handleBtn(this)">%</button>
+        <button class="btn btn-sci"
+                data-primary="EXP" data-action="sci_notation"
+                onclick="calculator.handleBtn(this)">EXP</button>
+        <button class="btn btn-op btn-div"
+                data-primary="÷" data-action="divide"
+                onclick="calculator.handleBtn(this)">÷</button>
+
+        <!-- Row 6: 7 8 9 × -->
+        <button class="btn btn-num" data-action="digit" data-digit="7" onclick="calculator.handleBtn(this)">7</button>
+        <button class="btn btn-num" data-action="digit" data-digit="8" onclick="calculator.handleBtn(this)">8</button>
+        <button class="btn btn-num" data-action="digit" data-digit="9" onclick="calculator.handleBtn(this)">9</button>
+        <button class="btn btn-op"
+                data-primary="×" data-action="multiply"
+                onclick="calculator.handleBtn(this)">×</button>
+        <!-- History button spanning -->
+        <button class="btn btn-hist" onclick="toggleHistory()" title="Calculation History">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+          </svg>
+          HIST
+        </button>
+        <button class="btn btn-copy" onclick="calculator.copyResult()" title="Copy Result">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          COPY
+        </button>
+
+        <!-- Row 7: 4 5 6 - -->
+        <button class="btn btn-num" data-action="digit" data-digit="4" onclick="calculator.handleBtn(this)">4</button>
+        <button class="btn btn-num" data-action="digit" data-digit="5" onclick="calculator.handleBtn(this)">5</button>
+        <button class="btn btn-num" data-action="digit" data-digit="6" onclick="calculator.handleBtn(this)">6</button>
+        <button class="btn btn-op"
+                data-primary="-" data-action="subtract"
+                onclick="calculator.handleBtn(this)">−</button>
+        <button class="btn btn-sci btn-abs"
+                data-primary="|□|" data-action="abs"
+                onclick="calculator.handleBtn(this)">|x|</button>
+        <button class="btn btn-sci"
+                data-primary="⌊□⌋" data-action="floor"
+                onclick="calculator.handleBtn(this)">⌊x⌋</button>
+
+        <!-- Row 8: 1 2 3 + -->
+        <button class="btn btn-num" data-action="digit" data-digit="1" onclick="calculator.handleBtn(this)">1</button>
+        <button class="btn btn-num" data-action="digit" data-digit="2" onclick="calculator.handleBtn(this)">2</button>
+        <button class="btn btn-num" data-action="digit" data-digit="3" onclick="calculator.handleBtn(this)">3</button>
+        <button class="btn btn-op"
+                data-primary="+" data-action="add"
+                onclick="calculator.handleBtn(this)">+</button>
+        <button class="btn btn-sci"
+                data-primary="gcd" data-action="gcd"
+                onclick="calculator.handleBtn(this)">gcd</button>
+        <button class="btn btn-sci"
+                data-primary="lcm" data-action="lcm"
+                onclick="calculator.handleBtn(this)">lcm</button>
+
+        <!-- Row 9: 0 . +/- = -->
+        <button class="btn btn-num btn-zero" data-action="digit" data-digit="0" onclick="calculator.handleBtn(this)">0</button>
+        <button class="btn btn-num" data-action="decimal" onclick="calculator.handleBtn(this)">.</button>
+        <button class="btn btn-num" data-action="negate" onclick="calculator.handleBtn(this)">+/−</button>
+        <button class="btn btn-equals" data-action="equals" onclick="calculator.handleBtn(this)">=</button>
+
+      </div><!-- end button-grid -->
+
+      <!-- Keyboard hint -->
+      <div class="keyboard-hint">⌨ Keyboard input supported</div>
+
+    </div><!-- end calculator -->
+
+    <!-- History Panel -->
+    <div class="history-panel" id="history-panel">
+      <div class="history-header">
+        <span>Calculation History</span>
+        <button class="history-clear-btn" onclick="calculator.clearHistory()">Clear</button>
+        <button class="history-close-btn" onclick="toggleHistory()">✕</button>
+      </div>
+      <div class="history-list" id="history-list">
+        <div class="history-empty">No calculations yet</div>
+      </div>
+    </div>
+
+    <!-- Mode Overlay Panels -->
+    <!-- STAT Mode -->
+    <div class="overlay-panel" id="stat-panel" style="display:none">
+      <div class="overlay-header">
+        <span>STAT Mode — Statistics</span>
+        <button onclick="calculator.setMode('COMP')">✕ Back</button>
+      </div>
+      <div class="overlay-body">
+        <p class="overlay-hint">Enter data values separated by commas:</p>
+        <textarea class="overlay-input" id="stat-data" placeholder="e.g. 2, 4, 6, 8, 10"></textarea>
+        <div class="overlay-actions">
+          <button class="overlay-btn" onclick="calculator.calcStats()">Calculate</button>
+        </div>
+        <div class="overlay-result" id="stat-result"></div>
+      </div>
+    </div>
+
+    <!-- TABLE Mode -->
+    <div class="overlay-panel" id="table-panel" style="display:none">
+      <div class="overlay-header">
+        <span>TABLE Mode — Function Table</span>
+        <button onclick="calculator.setMode('COMP')">✕ Back</button>
+      </div>
+      <div class="overlay-body">
+        <p class="overlay-hint">f(x) = </p>
+        <input class="overlay-input-line" id="table-func" placeholder="e.g. x^2 + 2*x + 1" />
+        <div class="overlay-row">
+          <label>Start</label><input class="overlay-input-sm" id="table-start" value="-5" />
+          <label>End</label><input class="overlay-input-sm" id="table-end" value="5" />
+          <label>Step</label><input class="overlay-input-sm" id="table-step" value="1" />
+        </div>
+        <div class="overlay-actions">
+          <button class="overlay-btn" onclick="calculator.generateTable()">Generate</button>
+        </div>
+        <div class="overlay-result" id="table-result"></div>
+      </div>
+    </div>
+
+    <!-- EQN Mode -->
+    <div class="overlay-panel" id="eqn-panel" style="display:none">
+      <div class="overlay-header">
+        <span>EQN Mode — Equation Solver</span>
+        <button onclick="calculator.setMode('COMP')">✕ Back</button>
+      </div>
+      <div class="overlay-body">
+        <div class="eqn-type-row">
+          <label><input type="radio" name="eqn-type" value="2" checked> Quadratic (ax²+bx+c=0)</label>
+          <label><input type="radio" name="eqn-type" value="3"> Cubic (ax³+bx²+cx+d=0)</label>
+        </div>
+        <div class="coeff-row" id="coeff-row">
+          <div class="coeff-input"><label>a</label><input class="overlay-input-sm" id="eqn-a" value="1"/></div>
+          <div class="coeff-input"><label>b</label><input class="overlay-input-sm" id="eqn-b" value="0"/></div>
+          <div class="coeff-input"><label>c</label><input class="overlay-input-sm" id="eqn-c" value="-4"/></div>
+          <div class="coeff-input" id="eqn-d-wrap" style="display:none"><label>d</label><input class="overlay-input-sm" id="eqn-d" value="0"/></div>
+        </div>
+        <div class="overlay-actions">
+          <button class="overlay-btn" onclick="calculator.solveEquation()">Solve</button>
+        </div>
+        <div class="overlay-result" id="eqn-result"></div>
+      </div>
+    </div>
+
+    <!-- MATRIX Mode -->
+    <div class="overlay-panel" id="matrix-panel" style="display:none">
+      <div class="overlay-header">
+        <span>MATRIX Mode</span>
+        <button onclick="calculator.setMode('COMP')">✕ Back</button>
+      </div>
+      <div class="overlay-body">
+        <div class="overlay-row">
+          <label>Size: </label>
+          <select id="matrix-size" onchange="calculator.buildMatrixInputs()">
+            <option>2x2</option><option>3x3</option>
+          </select>
+          <label style="margin-left:16px">Operation: </label>
+          <select id="matrix-op">
+            <option value="det">Determinant</option>
+            <option value="inv">Inverse</option>
+            <option value="add">A + B</option>
+            <option value="mul">A × B</option>
+          </select>
+        </div>
+        <div class="matrix-inputs" id="matrix-inputs"></div>
+        <div class="overlay-actions">
+          <button class="overlay-btn" onclick="calculator.doMatrixOp()">Calculate</button>
+        </div>
+        <div class="overlay-result" id="matrix-result"></div>
+      </div>
+    </div>
+
+  </div><!-- end app-wrapper -->
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,829 @@
+/* ============================================================
+   Casio fx-991EX Scientific Calculator — style.css
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&display=swap');
+
+/* ======================== CSS Variables ===================== */
+:root {
+  --calc-bg: #1a1f2e;
+  --calc-body: #232940;
+  --calc-trim: #2d3552;
+  --display-bg: #9db89a;
+  --display-text: #1a2a1a;
+  --display-shadow: inset 0 2px 8px rgba(0,0,0,0.5);
+  --grid-bg: #1e2436;
+
+  /* Button colors */
+  --btn-num-bg: #2e3550;
+  --btn-num-border: #3d4a6a;
+  --btn-num-text: #e8eaf6;
+  --btn-sci-bg: #263048;
+  --btn-sci-text: #c5d8ff;
+  --btn-op-bg: #1f3a6e;
+  --btn-op-text: #7ab0ff;
+  --btn-equals-bg: #c84b11;
+  --btn-equals-text: #fff;
+  --btn-shift-bg: #d4a017;
+  --btn-shift-text: #000;
+  --btn-alpha-bg: #c0392b;
+  --btn-alpha-text: #fff;
+  --btn-mem-bg: #1a4a3a;
+  --btn-mem-text: #4ecba0;
+  --btn-trig-bg: #1d3a55;
+  --btn-trig-text: #7ec8e3;
+  --btn-const-bg: #312850;
+  --btn-const-text: #b39ddb;
+  --btn-del-bg: #4a1a1a;
+  --btn-del-text: #ff7070;
+  --btn-nav-bg: #252d45;
+  --btn-nav-text: #a0aec0;
+
+  --shift-label-color: #f0c040;
+  --shadow-elev: 0 12px 40px rgba(0,0,0,0.7), 0 4px 12px rgba(0,0,0,0.5);
+  --btn-shadow: 0 3px 0 rgba(0,0,0,0.5);
+  --btn-radius: 5px;
+  --transition: 0.08s ease;
+}
+
+/* ====================== Reset & Base ====================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 30% 20%, #0f1a2e 0%, #050a14 60%, #0a0f1e 100%);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 24px 16px 60px;
+  font-family: 'Rajdhani', sans-serif;
+  overflow-x: hidden;
+}
+
+/* ====================== App Wrapper ====================== */
+.app-wrapper {
+  position: relative;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+/* ====================== Calculator Body ====================== */
+.calculator {
+  width: 360px;
+  background: linear-gradient(160deg, #232940 0%, #1a1f2e 50%, #1e2336 100%);
+  border-radius: 18px 18px 24px 24px;
+  box-shadow: var(--shadow-elev),
+              inset 0 1px 0 rgba(255,255,255,0.08),
+              inset 0 -2px 0 rgba(0,0,0,0.3);
+  padding: 16px 14px 20px;
+  border: 1.5px solid #2d3552;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.calculator::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #c84b11 0%, #e6691a 30%, #f0a020 60%, #c84b11 100%);
+  border-radius: 18px 18px 0 0;
+}
+
+/* ====================== Brand Header ====================== */
+.brand-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 4px 4px 10px;
+}
+.brand-left { display: flex; flex-direction: column; }
+.brand-name {
+  font-family: 'Orbitron', monospace;
+  font-size: 20px;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: 3px;
+  line-height: 1;
+}
+.model-name {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 11px;
+  color: #7a8fb5;
+  letter-spacing: 2px;
+  margin-top: 2px;
+}
+.brand-right { text-align: right; }
+.natural-label {
+  display: block;
+  font-size: 7.5px;
+  color: #8fa0c0;
+  letter-spacing: 1px;
+}
+.classwiz-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  color: #c84b11;
+  letter-spacing: 2px;
+}
+
+/* ====================== Display Panel ====================== */
+.display-panel {
+  background: #0d1219;
+  border-radius: 8px;
+  padding: 6px;
+  border: 2px solid #0a0f1a;
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.8), 0 1px 0 rgba(255,255,255,0.04);
+  margin-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.display-inner {
+  background: var(--display-bg);
+  border-radius: 5px;
+  padding: 8px 12px 10px;
+  min-height: 88px;
+  position: relative;
+  box-shadow: var(--display-shadow);
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 19px,
+      rgba(0,0,0,0.04) 19px,
+      rgba(0,0,0,0.04) 20px
+    );
+}
+
+/* ---- Status Bar ---- */
+.status-bar {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+.status-item {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px;
+  color: var(--display-text);
+  opacity: 0.75;
+  letter-spacing: 0.5px;
+  margin-right: 6px;
+}
+.status-item:last-child { margin-right: 0; }
+
+/* ---- Expression Display ---- */
+.expr-display {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 18px;
+  color: var(--display-text);
+  text-align: right;
+  min-height: 28px;
+  word-break: break-all;
+  line-height: 1.4;
+  letter-spacing: 0.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  direction: rtl;
+  unicode-bidi: plaintext;
+}
+.expr-display.scrollable {
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+/* ---- Result Display ---- */
+.result-display {
+  text-align: right;
+  border-top: 1px solid rgba(0,0,0,0.15);
+  padding-top: 4px;
+  margin-top: 2px;
+}
+.result-value {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 24px;
+  color: var(--display-text);
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+.result-value.error { color: #8a1a1a; font-size: 14px; }
+
+/* ---- Solar Panel ---- */
+.solar-panel {
+  display: flex;
+  gap: 3px;
+  padding: 4px 4px 2px;
+  justify-content: flex-end;
+}
+.solar-cell {
+  width: 22px;
+  height: 8px;
+  background: linear-gradient(135deg, #0a1a0a 40%, #1a3a1a 100%);
+  border: 1px solid #0a1a0a;
+  border-radius: 1px;
+}
+
+/* ====================== Mode Panel ====================== */
+.mode-panel {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 10px;
+  background: rgba(0,0,0,0.2);
+  border-radius: 6px;
+  padding: 5px;
+}
+.mode-btn {
+  flex: 1;
+  padding: 5px 2px;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  background: transparent;
+  color: #5a6a8a;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.mode-btn:hover { color: #aab8d0; border-color: #3d4a6a; }
+.mode-btn.active {
+  background: #c84b11;
+  color: #fff;
+  border-color: #e05518;
+  box-shadow: 0 2px 6px rgba(200,75,17,0.5);
+}
+
+/* ====================== Button Grid ====================== */
+.button-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 5px;
+}
+
+/* ====================== Base Button ====================== */
+.btn {
+  height: 34px;
+  border: none;
+  border-radius: var(--btn-radius);
+  cursor: pointer;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  position: relative;
+  transition: transform var(--transition), box-shadow var(--transition), filter var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  line-height: 1;
+  box-shadow: var(--btn-shadow);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgba(0,0,0,0.5);
+  filter: brightness(1.2);
+}
+.btn:focus { outline: 2px solid rgba(200,75,17,0.6); outline-offset: 1px; }
+
+/* Shift label (orange, top) */
+.btn-shift-label {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 7px;
+  color: var(--shift-label-color);
+  font-family: 'Share Tech Mono', monospace;
+  letter-spacing: 0;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* ---- Number Buttons ---- */
+.btn-num {
+  background: linear-gradient(145deg, #333d5c, #252d46);
+  color: var(--btn-num-text);
+  font-size: 15px;
+  font-weight: 700;
+  border-bottom: 3px solid #1a2035;
+}
+.btn-zero { grid-column: span 1; }
+
+/* ---- Scientific Buttons ---- */
+.btn-sci {
+  background: linear-gradient(145deg, #2c3655, #1f2a42);
+  color: var(--btn-sci-text);
+  font-size: 10px;
+  border-bottom: 3px solid #151e32;
+  padding-top: 8px;
+}
+
+/* ---- Operator Buttons ---- */
+.btn-op {
+  background: linear-gradient(145deg, #1e3d7a, #152d60);
+  color: var(--btn-op-text);
+  font-size: 16px;
+  font-weight: 700;
+  border-bottom: 3px solid #0e2050;
+}
+
+/* ---- Equals Button ---- */
+.btn-equals {
+  background: linear-gradient(145deg, #e0541a, #b83d0d);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 900;
+  border-bottom: 3px solid #8a2d08;
+  box-shadow: 0 3px 0 #8a2d08, 0 6px 12px rgba(200,75,17,0.4);
+  grid-column: span 2;
+}
+.btn-equals:hover { background: linear-gradient(145deg, #ef5c20, #c8420f); }
+
+/* ---- Memory Buttons ---- */
+.btn-mem {
+  background: linear-gradient(145deg, #1e4d3d, #153929);
+  color: var(--btn-mem-text);
+  font-size: 10px;
+  border-bottom: 3px solid #0d2a1e;
+  padding-top: 8px;
+}
+
+/* ---- Trig Buttons ---- */
+.btn-trig {
+  background: linear-gradient(145deg, #1d3f60, #152f4a);
+  color: var(--btn-trig-text);
+  font-size: 11px;
+  border-bottom: 3px solid #0e2035;
+  padding-top: 8px;
+}
+
+/* ---- Constant Buttons ---- */
+.btn-const {
+  background: linear-gradient(145deg, #342a5a, #261e45);
+  color: var(--btn-const-text);
+  font-size: 13px;
+  border-bottom: 3px solid #1a1230;
+}
+
+/* ---- System / SHIFT / ALPHA ---- */
+.btn-system { height: 30px; font-size: 10px; }
+.btn-shift {
+  background: linear-gradient(145deg, #d4a017, #b08010);
+  color: #000;
+  font-weight: 900;
+  border-bottom: 3px solid #806010;
+  letter-spacing: 0.5px;
+}
+.btn-shift.active {
+  background: linear-gradient(145deg, #ffcc00, #e0a800);
+  box-shadow: 0 0 12px rgba(255,200,0,0.6), var(--btn-shadow);
+}
+.btn-alpha {
+  background: linear-gradient(145deg, #c0392b, #922b21);
+  color: #fff;
+  font-weight: 900;
+  border-bottom: 3px solid #6e2018;
+  letter-spacing: 0.5px;
+}
+.btn-alpha.active {
+  background: linear-gradient(145deg, #e84040, #c0392b);
+  box-shadow: 0 0 12px rgba(192,57,43,0.6), var(--btn-shadow);
+}
+
+/* ---- Nav buttons ---- */
+.btn-nav {
+  background: linear-gradient(145deg, #2a3250, #1e2640);
+  color: var(--btn-nav-text);
+  font-size: 13px;
+  border-bottom: 3px solid #141c30;
+}
+
+/* ---- Delete buttons ---- */
+.btn-delete {
+  background: linear-gradient(145deg, #4d1e1e, #3a1515);
+  color: var(--btn-del-text);
+  font-size: 10px;
+  font-weight: 700;
+  border-bottom: 3px solid #280f0f;
+  height: 30px;
+}
+
+/* ---- Angle toggle ---- */
+.btn-angle {
+  background: linear-gradient(145deg, #2a4a3a, #1e3828);
+  color: #4ecba0;
+  font-size: 10px;
+  font-weight: 700;
+  border-bottom: 3px solid #142818;
+  letter-spacing: 1px;
+}
+
+/* ---- History & Copy ---- */
+.btn-hist, .btn-copy {
+  background: linear-gradient(145deg, #2a3050, #1e2440);
+  color: #8fa0d0;
+  font-size: 9px;
+  gap: 3px;
+  border-bottom: 3px solid #141a30;
+}
+.btn-hist:hover, .btn-copy:hover { color: #c8d8ff; }
+
+/* ====================== Keyboard Hint ====================== */
+.keyboard-hint {
+  text-align: center;
+  margin-top: 12px;
+  font-size: 9px;
+  color: #3d4a6a;
+  letter-spacing: 1px;
+}
+
+/* ====================== History Panel ====================== */
+.history-panel {
+  width: 260px;
+  background: linear-gradient(160deg, #1a2030, #131820);
+  border-radius: 12px;
+  border: 1px solid #2d3552;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+  overflow: hidden;
+  display: none;
+}
+.history-panel.open { display: flex; flex-direction: column; }
+.history-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  background: rgba(200,75,17,0.15);
+  border-bottom: 1px solid #2d3552;
+  font-size: 11px;
+  color: #c8d0e8;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.history-header span { flex: 1; }
+.history-clear-btn, .history-close-btn {
+  background: transparent;
+  border: 1px solid #3d4a6a;
+  color: #8a9ab8;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 9px;
+  cursor: pointer;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 600;
+  transition: all 0.15s;
+}
+.history-clear-btn:hover { border-color: #c84b11; color: #c84b11; }
+.history-close-btn:hover { border-color: #ff7070; color: #ff7070; }
+.history-list {
+  flex: 1;
+  overflow-y: auto;
+  max-height: 480px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.history-list::-webkit-scrollbar { width: 4px; }
+.history-list::-webkit-scrollbar-track { background: transparent; }
+.history-list::-webkit-scrollbar-thumb { background: #2d3552; border-radius: 2px; }
+.history-empty {
+  text-align: center;
+  color: #3d4a6a;
+  font-size: 11px;
+  padding: 24px 0;
+}
+.history-item {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid #2d3552;
+  border-radius: 6px;
+  padding: 8px 10px;
+  cursor: pointer;
+  transition: all 0.12s;
+}
+.history-item:hover { background: rgba(255,255,255,0.06); border-color: #c84b11; }
+.history-expr {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  color: #7a8fa8;
+  word-break: break-all;
+  margin-bottom: 2px;
+}
+.history-res {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 14px;
+  color: #c8d8ff;
+  font-weight: bold;
+  text-align: right;
+}
+.history-time {
+  font-size: 8px;
+  color: #3d4a6a;
+  margin-top: 2px;
+}
+
+/* ====================== Overlay Panels ====================== */
+.overlay-panel {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(90vw, 480px);
+  background: linear-gradient(160deg, #1a2030, #131820);
+  border: 1px solid #2d3552;
+  border-radius: 14px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+  z-index: 1000;
+  overflow: hidden;
+}
+.overlay-header {
+  display: flex;
+  align-items: center;
+  padding: 14px 18px;
+  background: rgba(200,75,17,0.2);
+  border-bottom: 1px solid #2d3552;
+  color: #c8d0e8;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.overlay-header span { flex: 1; }
+.overlay-header button {
+  background: transparent;
+  border: 1px solid #4a5578;
+  color: #8a9ab8;
+  border-radius: 5px;
+  padding: 4px 10px;
+  cursor: pointer;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  transition: all 0.15s;
+}
+.overlay-header button:hover { border-color: #c84b11; color: #c84b11; }
+.overlay-body { padding: 16px 18px 20px; }
+.overlay-hint {
+  font-size: 11px;
+  color: #6a7a9a;
+  margin-bottom: 10px;
+  letter-spacing: 0.5px;
+}
+.overlay-input {
+  width: 100%;
+  background: #0d1219;
+  border: 1px solid #2d3552;
+  border-radius: 6px;
+  color: #c0d0f0;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 13px;
+  padding: 8px 12px;
+  resize: vertical;
+  min-height: 60px;
+  margin-bottom: 12px;
+}
+.overlay-input-line {
+  width: 100%;
+  background: #0d1219;
+  border: 1px solid #2d3552;
+  border-radius: 6px;
+  color: #c0d0f0;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 13px;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+}
+.overlay-input-sm {
+  width: 70px;
+  background: #0d1219;
+  border: 1px solid #2d3552;
+  border-radius: 4px;
+  color: #c0d0f0;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+  padding: 5px 8px;
+}
+.overlay-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.overlay-row label {
+  font-size: 11px;
+  color: #6a7a9a;
+}
+.overlay-actions { margin-bottom: 14px; }
+.overlay-btn {
+  background: linear-gradient(145deg, #c84b11, #9a3a0c);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 24px;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.overlay-btn:hover { background: linear-gradient(145deg, #e05518, #b8450e); }
+.overlay-result {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+  color: #7ec8e3;
+  background: rgba(0,0,0,0.3);
+  border-radius: 6px;
+  padding: 10px 12px;
+  min-height: 36px;
+  white-space: pre-wrap;
+  border: 1px solid #1e2a40;
+}
+.overlay-result.error-text { color: #ff7070; }
+
+/* EQN Mode */
+.eqn-type-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.eqn-type-row label {
+  font-size: 11px;
+  color: #8a9ab8;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+.eqn-type-row input[type=radio] { accent-color: #c84b11; }
+.coeff-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.coeff-input {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.coeff-input label { font-size: 11px; color: #6a7a9a; }
+
+/* Matrix */
+.matrix-inputs { margin: 12px 0; }
+.matrix-grid {
+  display: inline-grid;
+  gap: 4px;
+  margin: 8px 0;
+}
+.matrix-cell {
+  width: 56px;
+  background: #0d1219;
+  border: 1px solid #2d3552;
+  border-radius: 3px;
+  color: #c0d0f0;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  padding: 4px 6px;
+  text-align: center;
+}
+.matrix-label {
+  font-size: 10px;
+  color: #6a7a9a;
+  margin-bottom: 4px;
+  letter-spacing: 1px;
+}
+
+/* ====================== Toast ====================== */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: rgba(200,75,17,0.9);
+  color: #fff;
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  opacity: 0;
+  transition: all 0.25s ease;
+  pointer-events: none;
+  z-index: 9999;
+  white-space: nowrap;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ====================== Active / Pulse Animations ====================== */
+@keyframes pulse-yellow {
+  0% { box-shadow: 0 0 0 0 rgba(255,200,0,0.5); }
+  70% { box-shadow: 0 0 0 6px rgba(255,200,0,0); }
+  100% { box-shadow: 0 0 0 0 rgba(255,200,0,0); }
+}
+@keyframes pulse-red {
+  0% { box-shadow: 0 0 0 0 rgba(192,57,43,0.5); }
+  70% { box-shadow: 0 0 0 6px rgba(192,57,43,0); }
+  100% { box-shadow: 0 0 0 0 rgba(192,57,43,0); }
+}
+@keyframes flash-display {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+.display-flash { animation: flash-display 0.25s ease 2; }
+
+/* ====================== Responsive ====================== */
+@media (max-width: 700px) {
+  body { padding: 12px 8px 40px; align-items: flex-start; }
+  .app-wrapper { flex-direction: column; align-items: stretch; }
+  .calculator { width: 100%; max-width: 380px; margin: 0 auto; }
+  .history-panel { width: 100%; max-width: 380px; margin: 0 auto; }
+  .overlay-panel { width: 94vw; }
+}
+
+@media (max-width: 380px) {
+  .btn { height: 30px; font-size: 10px; }
+  .btn-num { font-size: 13px; }
+  .button-grid { gap: 4px; }
+  .brand-name { font-size: 17px; }
+}
+
+/* ====================== Scrollbar (display) ====================== */
+.expr-display::-webkit-scrollbar { height: 2px; }
+.expr-display::-webkit-scrollbar-track { background: transparent; }
+.expr-display::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.2); border-radius: 1px; }
+
+/* ====================== Select styling ====================== */
+select {
+  background: #0d1219;
+  border: 1px solid #2d3552;
+  border-radius: 4px;
+  color: #c0d0f0;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 11px;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+select:focus { outline: 1px solid #c84b11; }
+
+/* table results */
+.table-result-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  color: #c0d0f0;
+}
+.table-result-table th {
+  color: #c84b11;
+  border-bottom: 1px solid #2d3552;
+  padding: 4px 8px;
+  text-align: center;
+}
+.table-result-table td {
+  padding: 3px 8px;
+  text-align: center;
+  border-bottom: 1px solid rgba(45,53,82,0.5);
+}
+.table-result-table tr:hover td { background: rgba(255,255,255,0.04); }
+
+/* stat results */
+.stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.stat-item { display: flex; justify-content: space-between; font-size: 11px; }
+.stat-label { color: #6a7a9a; }
+.stat-value { color: #7ec8e3; font-weight: bold; }
+
+/* matrix result display */
+.matrix-result-grid {
+  display: inline-grid;
+  gap: 4px;
+  background: rgba(0,0,0,0.2);
+  padding: 8px;
+  border-radius: 4px;
+}
+.matrix-result-cell {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  color: #c8d8ff;
+  min-width: 60px;
+  text-align: center;
+  padding: 2px 4px;
+}
